@@ -7,3 +7,17 @@ type States = "ready" | "running" | "finish";
 let state: States = "ready";
 
 //todo
+radio.setFrequencyBand(16)
+radio.setTransmitPower(4)
+radio.setGroup(16)
+
+input.onButtonPressed(Button.A, function () {
+    radio.sendValue("nahoda", randint(1, 9))
+    radio.onReceivedValue(function (name: string, value: number) {
+        if (name === "nahoda") {
+            basic.clearScreen()
+            radio.sendValue("return", value)
+            basic.showNumber(value, 0)
+        }
+    })
+})
